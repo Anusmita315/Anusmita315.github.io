@@ -23,22 +23,32 @@ const labs = [
     "Lab-Experiment-12B"
 ];
 
-const githubBase =
-    "https://github.com/Anusmita315/Backend-Development-New/blob/main/BackendDevelopment/";
+const githubRepo =
+    "https://github.com/Anusmita315/Backend-Development-New";
+
+const githubBlob =
+    githubRepo + "/blob/main/";
 
 const githubTree =
-    "https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/";
+    githubRepo + "/tree/main/";
+
+const githubRaw =
+    "https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/";
 
 let html = `
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Anusmita Jha - Backend Development</title>
 
     <style>
+
         body {
             font-family: Arial, sans-serif;
             max-width: 1000px;
@@ -52,15 +62,16 @@ let html = `
         }
 
         h2 {
-            margin-top: 35px;
+            margin-top: 40px;
         }
 
         h3 {
             margin-top: 25px;
+            margin-bottom: 10px;
         }
 
         ul {
-            padding-left: 25px;
+            padding-left: 30px;
         }
 
         li {
@@ -69,12 +80,15 @@ let html = `
 
         a {
             text-decoration: none;
+            color: #0000ee;
         }
 
         a:hover {
             text-decoration: underline;
         }
+
     </style>
+
 </head>
 
 <body>
@@ -82,33 +96,49 @@ let html = `
 <h1>Welcome to Anusmita's GitHub Pages</h1>
 `;
 
-function encodePath(filePath) {
+function encodeGitHubPath(filePath) {
     return filePath
         .split(path.sep)
-        .map(encodeURIComponent)
+        .map(part => encodeURIComponent(part))
         .join("/");
 }
 
+function getDisplayName(name) {
+    return name.replace(/-/g, " ");
+}
+
 function addSection(title, folderName, items) {
-    html += `<h2>${title}</h2>\n`;
+
+    html += `
+<h2>${title}</h2>
+`;
 
     for (const item of items) {
-        const folder = path.join(source, folderName, item);
+
+        const folder = path.join(
+            source,
+            folderName,
+            item
+        );
 
         if (!fs.existsSync(folder)) {
-            console.log(`Folder not found: ${folder}`);
+            console.log("Folder not found:", folder);
             continue;
         }
 
-        const relativeFolder = path.relative(source, folder);
+        const relativeFolder = path.relative(
+            source,
+            folder
+        );
 
         const folderLink =
-            githubTree + encodePath(relativeFolder);
+            githubTree +
+            encodeGitHubPath(relativeFolder);
 
         html += `
 <h3>
     <a href="${folderLink}">
-        ${item.replace(/-/g, " ")}
+        ${getDisplayName(item)}
     </a>
 </h3>
 
@@ -124,12 +154,14 @@ function addSection(title, folderName, items) {
 }
 
 function addFiles(folder) {
+
     const files = fs.readdirSync(folder, {
         withFileTypes: true
     });
 
     for (const file of files) {
 
+        // Ignore unnecessary files
         if (
             file.name === ".DS_Store" ||
             file.name === "node_modules" ||
@@ -138,23 +170,32 @@ function addFiles(folder) {
             continue;
         }
 
-        const fullPath = path.join(folder, file.name);
+        const fullPath = path.join(
+            folder,
+            file.name
+        );
 
+        // If it is a folder, go inside it
         if (file.isDirectory()) {
             addFiles(fullPath);
             continue;
         }
 
-        const relativeFile = path.relative(source, fullPath);
+        const relativeFile = path.relative(
+            source,
+            fullPath
+        );
 
-        const fileLink =
-            githubBase + encodePath(relativeFile);
+        const encodedPath =
+            encodeGitHubPath(relativeFile);
 
         const extension =
             path.extname(file.name).toLowerCase();
 
-        let icon = "💻";
+        let fileLink;
+        let icon;
 
+        // IMAGE FILES
         if (
             extension === ".png" ||
             extension === ".jpg" ||
@@ -162,7 +203,25 @@ function addFiles(folder) {
             extension === ".gif" ||
             extension === ".webp"
         ) {
+
+            // Open the actual image directly
+            fileLink =
+                githubRaw +
+                encodedPath;
+
             icon = "🖼️";
+
+        }
+
+        // ALL OTHER FILES
+        else {
+
+            // Open the file in GitHub
+            fileLink =
+                githubBlob +
+                encodedPath;
+
+            icon = "💻";
         }
 
         html += `
@@ -175,15 +234,29 @@ function addFiles(folder) {
     }
 }
 
-addSection("Lectures", "Theory", lectures);
+addSection(
+    "Lectures",
+    "Theory",
+    lectures
+);
 
-addSection("Lab", "Lab", labs);
+addSection(
+    "Lab",
+    "Lab",
+    labs
+);
 
 html += `
 </body>
 </html>
 `;
 
-fs.writeFileSync(output, html, "utf8");
+fs.writeFileSync(
+    output,
+    html,
+    "utf8"
+);
 
-console.log("index.html updated successfully!");
+console.log(
+    "index.html updated successfully!"
+);
