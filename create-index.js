@@ -14,7 +14,8 @@ const lectures = [
     "Lecture 4",
     "Lecture 5",
     "Lecture 6",
-    "Lecture 7"
+    "Lecture 7",
+    "Lecture 8"
 ];
 
 const labs = [
