@@ -1,780 +1,407 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111426">
+  <meta name="description" content="Anusmita Jha's Backend Development coursework portfolio, with theory lectures, lab experiments, assignments and projects.">
+  <title>Backend Development | Anusmita Jha</title>
+  <style>
+    :root {
+      --bg: #0d1020;
+      --panel: #151a30;
+      --panel2: #1b213a;
+      --text: #f4f5ff;
+      --muted: #a6aec9;
+      --accent: #b5a2ff;
+      --cyan: #87e6e0;
+      --border: rgba(255,255,255,.11);
+    }
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 10% 0%, rgba(112,91,207,.19), transparent 38%),
+        radial-gradient(ellipse at 100% 30%, rgba(54,160,164,.10), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
 
-    <title>Anusmita Jha - Backend Development</title>
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, input:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 4px;
+    }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
 
-    <style>
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(13,16,32,.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.05rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--text); }
 
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
-            line-height: 1.6;
-        }
 
-        h1 {
-            margin-bottom: 30px;
-        }
+.academic-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
 
-        h2 {
-            margin-top: 40px;
-        }
+.academic-details span {
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
 
-        h3 {
-            margin-top: 25px;
-            margin-bottom: 10px;
-        }
+.academic-details strong {
+  color: var(--text);
+}
 
-        ul {
-            padding-left: 30px;
-        }
 
-        li {
-            margin: 8px 0;
-        }
+    .hero { padding: 88px 0 58px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      border: 1px solid rgba(135,230,224,.24);
+      background: rgba(135,230,224,.06);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2.7rem, 7vw, 5.5rem);
+      line-height: 1.03;
+      letter-spacing: -.065em;
+      max-width: 850px;
+      margin: 25px 0;
+    }
+    h1 span {
+      background: linear-gradient(100deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-copy { max-width: 660px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { background: var(--accent); color: #17142b; border-color: transparent; }
+    .button.secondary { background: rgba(255,255,255,.04); }
 
-        a {
-            text-decoration: none;
-            color: #0000ee;
-        }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 26px 0 72px;
+    }
+    .stat {
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .stat strong { display: block; font-size: 1.1rem; }
+    .stat span { color: var(--muted); font-size: .9rem; }
 
-        a:hover {
-            text-decoration: underline;
-        }
+    section { padding: 28px 0 42px; scroll-margin-top: 85px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .section-heading h2 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -.04em; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); }
+    .search-wrap { margin: 12px 0 26px; }
+    .search-wrap input {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+    }
+    .search-wrap input::placeholder { color: #828ba8; }
 
-    </style>
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-height: 215px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(181,162,255,.5); background: var(--panel); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .card-icon { font-size: 1.5rem; }
+    .tag {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .73rem;
+      padding: 4px 9px;
+    }
+    .card h3 { margin: 20px 0 7px; font-size: 1.15rem; }
+    .card p { color: var(--muted); margin: 0 0 20px; font-size: .92rem; }
+    .card-link { margin-top: auto; color: var(--cyan); font-size: .9rem; font-weight: 700; }
+    .empty { display: none; color: var(--muted); padding: 20px 0; }
+    .note { color: var(--muted); font-size: .9rem; margin-top: 18px; }
+    footer { border-top: 1px solid var(--border); margin-top: 55px; padding: 28px 0 40px; color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding-top: 64px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .nav-inner { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 8px; }
+      .nav-links { gap: 16px; }
+      .grid, .stats { grid-template-columns: 1fr; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .hero { padding-top: 48px; }
+    }
+  </style>
 </head>
-
 <body>
-
-<h1>Welcome to Anusmita's GitHub Pages</h1>
-
-<h2>Lectures</h2>
-
-<h3>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/tree/main/Theory/Lecture3">
-        Lecture3
-    </a>
-</h3>
-
-<ul>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture3/Task-1-Hello-World/server.js">
-        💻 server.js
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture3/Task-2-Multiple-Routes/server.js">
-        💻 server.js
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture3/Task-3-JSON-Data/server.js">
-        💻 server.js
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture3/Task-4-HTML-Responses/server.js">
-        💻 server.js
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture3/Task-5-EJS-Templating/server.js">
-        💻 server.js
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture3/Task-5-EJS-Templating/views/home.ejs">
-        💻 home.ejs
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture3/Task-5-EJS-Templating/views/students.ejs">
-        💻 students.ejs
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture3/Task-6-Flask-Hello-World/app.py">
-        💻 app.py
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture3/Task-7-Flask-Routes-JSON-POST/app.py">
-        💻 app.py
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture3/Task-8-DevTools/Devtools.png">
-        🖼️ Devtools.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture3/index.html">
-        💻 index.html
-    </a>
-</li>
-
-</ul>
-
-<h3>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/tree/main/Theory/Lecture%204">
-        Lecture 4
-    </a>
-</h3>
-
-<ul>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%204/Lab%20Exercise%204/Lab-Exercise-4-fetch.png">
-        🖼️ Lab-Exercise-4-fetch.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%204/Lab%20Exercise%204/fetch-students.js">
-        💻 fetch-students.js
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%204/Lab-Exercise-1-DevTools.png">
-        🖼️ Lab-Exercise-1-DevTools.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%204/Lab-Exercise-2-curl.png">
-        🖼️ Lab-Exercise-2-curl.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%204/Lab-Exercise-3-Postman.png">
-        🖼️ Lab-Exercise-3-Postman.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%204/Lab-Exercise-5-curl-v.png">
-        🖼️ Lab-Exercise-5-curl-v.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%204/Task-1-DevTools.png">
-        🖼️ Task-1-DevTools.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%204/Task-2-curl.png">
-        🖼️ Task-2-curl.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%204/Task-3-Postman.png">
-        🖼️ Task-3-Postman.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%204/Task-4-Browser-DevTools.png">
-        🖼️ Task-4-Browser-DevTools.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%204/Task-4-Postman.png">
-        🖼️ Task-4-Postman.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%204/Task-5-Postman.png">
-        🖼️ Task-5-Postman.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%204/Task-5-curl.png">
-        🖼️ Task-5-curl.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%204/index.html">
-        💻 index.html
-    </a>
-</li>
-
-</ul>
-
-<h3>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/tree/main/Theory/Lecture%205">
-        Lecture 5
-    </a>
-</h3>
-
-<ul>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%205/Lab%20Exercise/Lab-Exercise-3-Swagger.png">
-        🖼️ Lab-Exercise-3-Swagger.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%205/Lab%20Exercise/Lab-Exercise-4-ReDoc.png">
-        🖼️ Lab-Exercise-4-ReDoc.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%205/Lab%20Exercise/Lab-Exercise-5-Department-Filter.png">
-        🖼️ Lab-Exercise-5-Department-Filter.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%205/Lab%20Exercise/Task-1-Course-API.py">
-        💻 Task-1-Course-API.py
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%205/Task-1-FastAPI-CRUD.py">
-        💻 Task-1-FastAPI-CRUD.py
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%205/Task-1-Swagger.png">
-        🖼️ Task-1-Swagger.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%205/index.html">
-        💻 index.html
-    </a>
-</li>
-
-</ul>
-
-<h3>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/tree/main/Theory/Lecture%206">
-        Lecture 6
-    </a>
-</h3>
-
-<ul>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%206/Task-1-Sessions.js">
-        💻 Task-1-Sessions.js
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%206/Task-1-Sessions.png">
-        🖼️ Task-1-Sessions.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%206/Task-2-Cookies.js">
-        💻 Task-2-Cookies.js
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%206/Task-2-Cookies.png">
-        🖼️ Task-2-Cookies.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%206/Task-3-Query-Strings.js">
-        💻 Task-3-Query-Strings.js
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%206/Task-3-Query-Strings.png">
-        🖼️ Task-3-Query-Strings.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%206/index.html">
-        💻 index.html
-    </a>
-</li>
-
-</ul>
-
-<h3>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/tree/main/Theory/Lecture%207">
-        Lecture 7
-    </a>
-</h3>
-
-<ul>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%207/Exercise-2.1-localStorage.html">
-        💻 Exercise-2.1-localStorage.html
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%207/Exercise-2.1-localStorage.png">
-        🖼️ Exercise-2.1-localStorage.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%207/Exercise-2.2-sessionStorage.html">
-        💻 Exercise-2.2-sessionStorage.html
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%207/Exercise-2.2-sessionStorage.png">
-        🖼️ Exercise-2.2-sessionStorage.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%207/Exercise-2.3-JSON-stringify.html">
-        💻 Exercise-2.3-JSON-stringify.html
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%207/Exercise-2.3-JSON-stringify.png">
-        🖼️ Exercise-2.3-JSON-stringify.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%207/Exercise-2.4-JSON-parse.html">
-        💻 Exercise-2.4-JSON-parse.html
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%207/Exercise-2.4-JSON-parse.png">
-        🖼️ Exercise-2.4-JSON-parse.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%207/Exercise-3.1-SessionStorage-After.png">
-        🖼️ Exercise-3.1-SessionStorage-After.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%207/Exercise-3.1-SessionStorage-Before.png">
-        🖼️ Exercise-3.1-SessionStorage-Before.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%207/Exercise-3.1-SessionStorage-Disappearing.html">
-        💻 Exercise-3.1-SessionStorage-Disappearing.html
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%207/Exercise-5.1-JSON-stringify.png">
-        🖼️ Exercise-5.1-JSON-stringify.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%207/Exercise-6.1-Complete-JSON-Flow.png">
-        🖼️ Exercise-6.1-Complete-JSON-Flow.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%207/Exercise-7.1-JSON-Objects.html">
-        💻 Exercise-7.1-JSON-Objects.html
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%207/Exercise-7.1-JSON-Objects.png">
-        🖼️ Exercise-7.1-JSON-Objects.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%207/Exercise-7.2-Helper-Pattern.html">
-        💻 Exercise-7.2-Helper-Pattern.html
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%207/Exercise-7.2-Helper-Pattern.png">
-        🖼️ Exercise-7.2-Helper-Pattern.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%207/Exercise-8.1-DevTools.html">
-        💻 Exercise-8.1-DevTools.html
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%207/Exercise-8.1-DevTools.png">
-        🖼️ Exercise-8.1-DevTools.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%207/Exercise-9.1-Test-Your-Knowledge.png">
-        🖼️ Exercise-9.1-Test-Your-Knowledge.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Theory/Lecture%207/Final-Task-Notes-App-Delete.png">
-        🖼️ Final-Task-Notes-App-Delete.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%207/Final-Task-Notes-App.html">
-        💻 Final-Task-Notes-App.html
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%207/index.html">
-        💻 index.html
-    </a>
-</li>
-
-</ul>
-
-<h3>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/tree/main/Theory/Lecture%208">
-        Lecture 8
-    </a>
-</h3>
-
-<ul>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Theory/Lecture%208/index.md">
-        💻 index.md
-    </a>
-</li>
-
-</ul>
-
-<h2>Lab</h2>
-
-<h3>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/tree/main/Lab/Lab-Experiment-1">
-        Lab Experiment 1
-    </a>
-</h3>
-
-<ul>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-1/index.html">
-        💻 index.html
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-1/report.md">
-        💻 report.md
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-1/screenshot1.png">
-        🖼️ screenshot1.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-1/screenshot2.png">
-        🖼️ screenshot2.png
-    </a>
-</li>
-
-</ul>
-
-<h3>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/tree/main/Lab/Lab-Experiment-12A">
-        Lab Experiment 12A
-    </a>
-</h3>
-
-<ul>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12A/Task-1-Basic-Server/server.js">
-        💻 server.js
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12A/Task-1-Basic-Server/task1-branch.png">
-        🖼️ task1-branch.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12A/Task-1-Basic-Server/task1-name.png">
-        🖼️ task1-name.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12A/Task-1-Basic-Server/task1-roll.png">
-        🖼️ task1-roll.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12A/Task-2-Calculator-API/server.js">
-        💻 server.js
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12A/Task-2-Calculator-API/task2-addition.png">
-        🖼️ task2-addition.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12A/Task-2-Calculator-API/task2-multiplication.png">
-        🖼️ task2-multiplication.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12A/Task-3-Student-Management/server.js">
-        💻 server.js
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12A/Task-3-Student-Management/task3-add-student.png">
-        🖼️ task3-add-student.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12A/Task-3-Student-Management/task3-all-students.png">
-        🖼️ task3-all-students.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12A/Task-3-Student-Management/task3-single-student.png">
-        🖼️ task3-single-student.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12A/Task-4-EJS-Timetable/server.js">
-        💻 server.js
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12A/Task-4-EJS-Timetable/task4-timetable.png">
-        🖼️ task4-timetable.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12A/Task-4-EJS-Timetable/views/timetable.ejs">
-        💻 timetable.ejs
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12A/Task-5-Form-Handling/server.js">
-        💻 server.js
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12A/Task-5-Form-Handling/task5-form.png">
-        🖼️ task5-form.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12A/Task-5-Form-Handling/task5-result.png">
-        🖼️ task5-result.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12A/Task-5-Form-Handling/views/form.ejs">
-        💻 form.ejs
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12A/Task-5-Form-Handling/views/result.ejs">
-        💻 result.ejs
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12A/index.html">
-        💻 index.html
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12A/report.md">
-        💻 report.md
-    </a>
-</li>
-
-</ul>
-
-<h3>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/tree/main/Lab/Lab-Experiment-12B">
-        Lab Experiment 12B
-    </a>
-</h3>
-
-<ul>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12B/cookie-example.js">
-        💻 cookie-example.js
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12B/index.html">
-        💻 index.html
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12B/package-lock.json">
-        💻 package-lock.json
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12B/package.json">
-        💻 package.json
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12B/report.md">
-        💻 report.md
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12B/screenshots/cookie-delete.png">
-        🖼️ cookie-delete.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12B/screenshots/cookie-get.png">
-        🖼️ cookie-get.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12B/screenshots/cookie-set.png">
-        🖼️ cookie-set.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12B/screenshots/logged-in.png">
-        🖼️ logged-in.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12B/screenshots/login.png">
-        🖼️ login.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12B/screenshots/logout.png">
-        🖼️ logout.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12B/screenshots/session-destroy.png">
-        🖼️ session-destroy.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12B/screenshots/session-first.png">
-        🖼️ session-first.png
-    </a>
-</li>
-
-<li>
-    <a href="https://raw.githubusercontent.com/Anusmita315/Backend-Development-New/main/Lab/Lab-Experiment-12B/screenshots/session-visit.png">
-        🖼️ session-visit.png
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12B/server.js">
-        💻 server.js
-    </a>
-</li>
-
-<li>
-    <a href="https://github.com/Anusmita315/Backend-Development-New/blob/main/Lab/Lab-Experiment-12B/session-example.js">
-        💻 session-example.js
-    </a>
-</li>
-
-</ul>
-
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">ANUSMITA<span>.</span></a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#theory">Theory</a>
+        <a href="#labs">Labs</a>
+        <a href="#assignments">Assignments</a>
+        <a href="https://github.com/Anusmita315/Backend-Development-New" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero" id="overview">
+
+<div class="academic-details">
+    <span><strong>Name:</strong> Anusmita Jha</span>
+    <span><strong>SAP ID:</strong> 590015944</span>
+    <span><strong>Course:</strong> B.Tech Computer Science and Engineering</span>
+    <span><strong>Subject:</strong> Backend Development</span>
+  </div>
+  
+      <div class="eyebrow">✦ Learning by building</div>
+      <h1>Backend Development.<br><span>Organised, one project at a time.</span></h1>
+      <p class="hero-copy">
+        Welcome to my coursework hub. Explore my theory lectures, practical lab
+        experiments, assignments, and code as I build my skills in web and backend development.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="#labs">Explore lab work ↓</a>
+        <a class="button secondary" href="https://github.com/Anusmita315/Backend-Development-New" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+      </div>
+    </header>
+
+    <div class="stats" aria-label="Coursework categories">
+      <div class="stat"><strong>Theory &amp; concepts</strong><span>Lecture notes and source files</span></div>
+      <div class="stat"><strong>Hands-on practice</strong><span>Labs and practical experiments</span></div>
+      <div class="stat"><strong>Build &amp; review</strong><span>Assignments and project work</span></div>
+    </div>
+
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Search lectures, labs, assignments…" aria-label="Search coursework">
+    </div>
+
+    <section id="theory">
+      <div class="section-heading">
+        <div><h2>Theory lectures</h2><p>Concepts, examples, and code from class.</p></div>
+      </div>
+      <div class="grid">
+        <a class="card searchable" data-search="lecture 3 node express hello world routes json html responses" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Theory/Lecture3" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⌘</span><span class="tag">Lecture 03</span></div>
+          <h3>Getting started with Node.js</h3><p>Hello World, multiple routes, JSON data, and HTML responses.</p><span class="card-link">Open lecture ↗</span>
+        </a>
+        <a class="card searchable" data-search="lecture 4 backend development" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Theory/Lecture%204" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⌘</span><span class="tag">Lecture 04</span></div>
+          <h3>Lecture 4</h3><p>Open the lecture folder and explore its available material.</p><span class="card-link">Open lecture ↗</span>
+        </a>
+        <a class="card searchable" data-search="lecture 5 backend development" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Theory/Lecture%205" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⌘</span><span class="tag">Lecture 05</span></div>
+          <h3>Lecture 5</h3><p>Open the lecture folder and explore its available material.</p><span class="card-link">Open lecture ↗</span>
+        </a>
+        <a class="card searchable" data-search="lecture 6 backend development" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Theory/Lecture%206" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⌘</span><span class="tag">Lecture 06</span></div>
+          <h3>Lecture 6</h3><p>Open the lecture folder and explore its available material.</p><span class="card-link">Open lecture ↗</span>
+        </a>
+        <a class="card searchable" data-search="lecture 7 backend development" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Theory/Lecture%207" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⌘</span><span class="tag">Lecture 07</span></div>
+          <h3>Lecture 7</h3><p>Open the lecture folder and explore its available material.</p><span class="card-link">Open lecture ↗</span>
+        </a>
+        <a class="card searchable" data-search="lecture 8 backend development" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Theory/Lecture%208" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⌘</span><span class="tag">Lecture 08</span></div>
+          <h3>Lecture 8</h3><p>Open the lecture folder and explore its available material.</p><span class="card-link">Open lecture ↗</span>
+        </a>
+        <a class="card searchable" data-search="lecture 13 backend development" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Theory/Lecture%2013" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⌘</span><span class="tag">Lecture 13</span></div>
+          <h3>Lecture 13</h3><p>Open the lecture folder and explore its available material.</p><span class="card-link">Open lecture ↗</span>
+        </a>
+        <a class="card searchable" data-search="lecture 14 backend development" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Theory/Lecture%2014" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⌘</span><span class="tag">Lecture 14</span></div>
+          <h3>Lecture 14</h3><p>Open the lecture folder and explore its available material.</p><span class="card-link">Open lecture ↗</span>
+        </a>
+        <a class="card searchable" data-search="lecture 15 backend development" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Theory/Lecture%2015" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⌘</span><span class="tag">Lecture 15</span></div>
+          <h3>Lecture 15</h3><p>Open the lecture folder and explore its available material.</p><span class="card-link">Open lecture ↗</span>
+        </a>
+
+<a class="card searchable"
+data-search="lecture 26 django framework student management api"
+href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Theory/Lecture%2026"
+target="_blank"
+rel="noopener noreferrer">
+<div class="card-top">
+ <span class="card-icon">⌘</span>
+ <span class="tag">Lecture 26</span>
+</div>
+<h3>Django Framework</h3>
+<p>Django setup, project structure, URL routing, JSON responses, and migrations.</p>
+<span class="card-link">Open lecture ↗</span>
+</a>
+
+      </div>
+    </section>
+
+    <section id="labs">
+      <div class="section-heading">
+        <div><h2>Laboratory experiments</h2><p>Practical work, implementation, and testing.</p></div>
+      </div>
+      <div class="grid">
+        <a class="card searchable" data-search="lab experiment 1" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Lab/Lab-Experiment-1" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⚗</span><span class="tag">Lab 01</span></div>
+          <h3>Experiment 1</h3><p>Open the lab folder to view the available files.</p><span class="card-link">Open experiment ↗</span>
+        </a>
+        <a class="card searchable" data-search="lab experiment 5" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Lab/Lab-Experiment-05" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⚗</span><span class="tag">Lab 05</span></div>
+          <h3>Experiment 5</h3><p>Open the lab folder to view the available files.</p><span class="card-link">Open experiment ↗</span>
+        </a>
+        <a class="card searchable" data-search="lab experiment 7 8" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Lab/Lab-Experiment-07-08" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⚗</span><span class="tag">Labs 07–08</span></div>
+          <h3>Experiments 7–8</h3><p>Open the combined lab folder to view its files.</p><span class="card-link">Open experiments ↗</span>
+        </a>
+        <a class="card searchable" data-search="lab experiment 12a" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Lab/Lab-Experiment-12A" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⚗</span><span class="tag">Lab 12A</span></div>
+          <h3>Experiment 12A</h3><p>Open the lab folder to view the available files.</p><span class="card-link">Open experiment ↗</span>
+        </a>
+        <a class="card searchable" data-search="lab experiment 12b" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Lab/Lab-Experiment-12B" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⚗</span><span class="tag">Lab 12B</span></div>
+          <h3>Experiment 12B</h3><p>Open the lab folder to view the available files.</p><span class="card-link">Open experiment ↗</span>
+        </a>
+        <a class="card searchable" data-search="lab experiment 13a" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Lab/Lab-Experiment-13A" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">⚗</span><span class="tag">Lab 13A</span></div>
+          <h3>Experiment 13A</h3><p>Open the lab folder to view the available files.</p><span class="card-link">Open experiment ↗</span>
+        </a>
+        <a class="card searchable" data-search="lab examination" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Lab/Lab-Examination" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">✓</span><span class="tag">Practical</span></div>
+          <h3>Lab Examination</h3><p>Open the examination folder to view the available material.</p><span class="card-link">Open folder ↗</span>
+        </a>
+        <a class="card searchable" data-search="lab experiment 15 django todo application static css templates" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Lab/Lab-Experiment-15" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">✦</span><span class="tag">Latest lab</span></div>
+          <h3>Experiment 15 · Django To-Do App</h3><p>A Django application with SQLite, CRUD operations, reusable templates, and static CSS.</p><span class="card-link">View Experiment 15 ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="assignments">
+      <div class="section-heading">
+        <div><h2>Assignments</h2><p>Coursework collected in the Theory directory.</p></div>
+      </div>
+      <div class="grid">
+        <a class="card searchable" data-search="assignment 1" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Theory/Assignment%201" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">✎</span><span class="tag">Assignment 01</span></div>
+          <h3>Assignment 1</h3><p>Open the assignment folder in the repository.</p><span class="card-link">View assignment ↗</span>
+        </a>
+        <a class="card searchable" data-search="assignment 2" href="https://github.com/Anusmita315/Backend-Development-New/tree/main/BackendDevelopment/Theory/Assignment%202" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><span class="card-icon">✎</span><span class="tag">Assignment 02</span></div>
+          <h3>Assignment 2</h3><p>Open the assignment folder in the repository.</p><span class="card-link">View assignment ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <p class="empty" id="empty">No coursework matches that search. Try a different keyword.</p>
+    <p class="note">Coursework links open the corresponding locations in the GitHub repository. Some folders may be empty or may use a different name.</p>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Anusmita Jha · Backend Development</span>
+      <a href="https://github.com/Anusmita315/Backend-Development-New" target="_blank" rel="noopener noreferrer">Source repository ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    const search = document.getElementById("search");
+    const cards = [...document.querySelectorAll(".searchable")];
+    const empty = document.getElementById("empty");
+
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const text = (card.innerText + " " + (card.dataset.search || "")).toLowerCase();
+        const matches = text.includes(query);
+        card.style.display = matches ? "" : "none";
+        if (matches) visible++;
+      });
+
+      document.querySelectorAll("section").forEach(section => {
+        const sectionCards = [...section.querySelectorAll(".searchable")];
+        section.style.display = !query || sectionCards.some(card => card.style.display !== "none") ? "" : "none";
+      });
+
+      empty.style.display = visible ? "none" : "block";
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
